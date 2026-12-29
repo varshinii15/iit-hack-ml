@@ -132,7 +132,5 @@ Kaggle, GPU T4 x2. Stage 1 took 203 minutes (59,794 examples), stage 2 took 220 
 | `results_notebook6/` | answers and error analysis with 5 votes: `fresh_new` = stage 1 + stage 2, `fresh_old` = stage 1 |
 | `results_notebook5/` | the same for notebook 5: `fresh_new` = stage 1, `fresh_old` = 26,000 puzzles, `fresh_untrained` = untrained model, 1 vote |
 
-## Sources and tools
-- Organisers' starter kit: data, `evaluate.py` (here `official_scorer.py`), `validate.py` (here `official_validator.py`), and the file layout and log format of `solve.py` and `train_sft.py`.
-- Model: Qwen/Qwen3-1.7B. No other model produced training data.
-- AI assistance: Claude (Anthropic) wrote the project code and drafted this README and the report. The team ran all training and evaluation on Kaggle.
+
+
