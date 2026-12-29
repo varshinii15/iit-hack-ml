@@ -1,0 +1,14 @@
+{
+ "note": "Rebuilt from logs/stage3_full_kaggle_log.txt (the printed output of the run) and from the settings in train.py. Not the file that train.py wrote.",
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "processes": 2,
+ "wall_minutes": 149,
+ "gpu_hours": 4.97,
+ "steps": 821,
+ "train_loss": 0.04225,
+ "examples": 26257,
+ "dropped_too_long": 0
+}
