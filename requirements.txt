@@ -1,0 +1,1 @@
+# solve.py needs only packages that the organisers already install (torch, transformers, vllm).

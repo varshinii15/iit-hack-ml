@@ -1,0 +1,33 @@
+Main lines of the Kaggle log of notebooks/7_final_check.ipynb (vLLM start-up messages removed)
+
+52.7s  CHECK 1 ok: hash matches the report
+52.7s  CHECK 2 ok: 1,720,574,976 parameters (limit 2,000,000,000)
+52.7s  $ pip install -q uv && uv venv -q /tmp/v --python 3.12 && uv pip install -q --python /tmp/v/bin/python vllm
+131.6s  $ CUDA_VISIBLE_DEVICES=0 /tmp/v/bin/python solve.py --input /tmp/odd.jsonl --output-dir /kaggle/working/odd --weights-dir /kaggle/input/datasets/mythili24z341/final-model-v3/weights --votes 3 --engine vllm
+268.0s  round 0: 4 puzzles, 2s, 12 tokens per puzzle so far
+269.9s  round 1: 4 puzzles, 2s, 47 tokens per puzzle so far
+270.7s  round 2: 4 puzzles, 1s, 64 tokens per puzzle so far
+270.8s  4 puzzles, 1,720,574,976 parameters, 139s, engine vllm
+275.2s  {'neg': '-5', 'b,2': '8', 'empty': 'butterfly', 'long': ''}
+275.2s  CHECK 3 ok: strange inputs do not stop the solver
+275.2s  $ CUDA_VISIBLE_DEVICES=0 /tmp/v/bin/python solve.py --input /kaggle/input/datasets/mythili24z341/final-model-v3/repo/fresh/eval_inputs.jsonl --output-dir /kaggle/working/out --weights-dir /kaggle/input/datasets/mythili24z341/final-model-v3/weights
+680.1s  round 0: 960 puzzles, 336s, 217 tokens per puzzle so far
+1059.9s  round 1: 960 puzzles, 380s, 433 tokens per puzzle so far
+1445.4s  round 2: 960 puzzles, 386s, 653 tokens per puzzle so far
+1679.2s  round 3: 352 puzzles, 234s, 768 tokens per puzzle so far
+1901.9s  round 4: 349 puzzles, 223s, 880 tokens per puzzle so far
+2096.7s  round 5: 285 puzzles, 195s, 976 tokens per puzzle so far
+2269.2s  round 6: 248 puzzles, 172s, 1059 tokens per puzzle so far
+2431.3s  round 7: 218 puzzles, 162s, 1135 tokens per puzzle so far
+2589.0s  round 8: 204 puzzles, 158s, 1208 tokens per puzzle so far
+2720.3s  round 9: 187 puzzles, 131s, 1270 tokens per puzzle so far
+2854.2s  round 10: 177 puzzles, 134s, 1330 tokens per puzzle so far
+2977.6s  round 11: 160 puzzles, 123s, 1385 tokens per puzzle so far
+2977.8s  960 puzzles, 1,720,574,976 parameters, 2702s, engine vllm
+2981.5s  $ python official_validator.py /kaggle/working/out/predictions.csv /kaggle/input/datasets/mythili24z341/final-model-v3/repo/fresh/eval_inputs.jsonl /kaggle/working/out/generations.jsonl
+2981.6s  rows=960 expected=960 empty_answers=0
+2981.6s  generations: 960 puzzles logged, mean 1385.0 generated tokens/puzzle (tie-breaker)
+2981.6s  VALID
+2981.7s  CHECK 4 ok: official validator, all 960 puzzles answered, minutes: 45
+2982.0s  SCORE 0.7349 {'seen': 0.7583, 'harder': 0.8042, 'unseen': 0.6708} | notebook 6 measured 0.7205 with 5 votes
+2982.0s  ALL CHECKS PASSED

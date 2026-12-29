@@ -1,0 +1,7 @@
+{
+ "strength": 1.0,
+ "n_params": 1720574976,
+ "final_weight_sha256": {
+  "base/model.safetensors": "d72496dbeb91878bf9636b97f24c8175dbdfe3c8c98f21a78548dbcd4ebf0f00"
+ }
+}

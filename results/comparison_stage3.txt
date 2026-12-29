@@ -1,0 +1,44 @@
+OLD TEST (960 puzzles, 5 votes)
+  old model: 0.7211 | seen 0.7479 harder 0.7917 unseen 0.6542
+  new model: 0.7546 | seen 0.8187 harder 0.7875 unseen 0.6875
+
+NEW TEST (same 'seen', new 'harder' and 'unseen')
+  old model: 0.7807 | seen 0.7479 harder 0.7833 unseen 0.8042
+  new model: 0.7917 | seen 0.8187 harder 0.7708 unseen 0.7875
+
+BOTH TOGETHER
+  old model: 0.7519 | seen 0.7479 harder 0.7875 unseen 0.7292
+  new model: 0.7736 | seen 0.8187 harder 0.7792 unseen 0.7375
+
+Correct answers per type (old -> new)
+  seen    series           48 ->  47 of 60
+  seen    blood            48 ->  50 of 60
+  seen    scheduling       40 ->  41 of 60
+  seen    calendar         37 ->  51 of 60
+  seen    seating          48 ->  50 of 60
+  seen    direction        51 ->  50 of 60
+  seen    arith            52 ->  54 of 60
+  seen    coding           35 ->  50 of 60
+  harder  seating          37 ->  34 of 60
+  harder  scheduling       31 ->  32 of 60
+  harder  blood            57 ->  58 of 60
+  harder  direction        53 ->  53 of 60
+  harder  coding           42 ->  38 of 60
+  harder  series           58 ->  56 of 60
+  harder  calendar         51 ->  52 of 60
+  harder  arith            49 ->  51 of 60
+  unseen  height_order     28 ->  28 of 40
+  unseen  pour             33 ->  34 of 40
+  unseen  plate_stack      25 ->  27 of 40
+  unseen  grid_paths       30 ->  34 of 40
+  unseen  word_edit         3 ->   3 of 40
+  unseen  missing_digit    38 ->  39 of 40
+  unseen  t_coins          32 ->  32 of 40
+  unseen  t_brackets       18 ->  14 of 40
+  unseen  t_angle          40 ->  34 of 40
+  unseen  t_ages           40 ->  40 of 40
+  unseen  t_letter_grid    27 ->  34 of 40
+  unseen  t_lift           36 ->  35 of 40
+
+Gain on the new test: +0.0110 (95% range -0.0166 to +0.0330)
+USE THE NEW MODEL (but the gain could still be luck)

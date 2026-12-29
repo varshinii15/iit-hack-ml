@@ -1,0 +1,104 @@
+{
+ "objective": 0.45434832539256886,
+ "splits": {
+  "seen": 0.4083333333333333,
+  "harder": 0.30833333333333335,
+  "unseen": 0.6583333333333333
+ },
+ "families": {
+  "seen": {
+   "series": [
+    28,
+    60
+   ],
+   "blood": [
+    22,
+    60
+   ],
+   "scheduling": [
+    22,
+    60
+   ],
+   "calendar": [
+    25,
+    60
+   ],
+   "seating": [
+    30,
+    60
+   ],
+   "direction": [
+    13,
+    60
+   ],
+   "arith": [
+    42,
+    60
+   ],
+   "coding": [
+    14,
+    60
+   ]
+  },
+  "harder": {
+   "seating": [
+    6,
+    30
+   ],
+   "scheduling": [
+    0,
+    30
+   ],
+   "blood": [
+    3,
+    30
+   ],
+   "direction": [
+    7,
+    30
+   ],
+   "coding": [
+    0,
+    30
+   ],
+   "series": [
+    15,
+    30
+   ],
+   "calendar": [
+    17,
+    30
+   ],
+   "arith": [
+    26,
+    30
+   ]
+  },
+  "unseen": {
+   "height_order": [
+    30,
+    40
+   ],
+   "pour": [
+    31,
+    40
+   ],
+   "plate_stack": [
+    28,
+    40
+   ],
+   "grid_paths": [
+    29,
+    40
+   ],
+   "word_edit": [
+    2,
+    40
+   ],
+   "missing_digit": [
+    38,
+    40
+   ]
+  }
+ }
+}

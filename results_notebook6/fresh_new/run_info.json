@@ -1,0 +1,16 @@
+{
+ "n_params": 1720574976,
+ "base_model": "base",
+ "adapter": null,
+ "engine": "vllm",
+ "n_puzzles": 960,
+ "weight_sha256": {
+  "base/model.safetensors": "d72496dbeb91878bf9636b97f24c8175dbdfe3c8c98f21a78548dbcd4ebf0f00"
+ },
+ "temperature": 0.6,
+ "python": "3.12.3",
+ "rounds": 5,
+ "wall_seconds": 1647.1,
+ "n_answered": 960,
+ "mean_generated_tokens": 881.9135416666667
+}

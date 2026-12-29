@@ -1,0 +1,125 @@
+Main lines of the Kaggle log of notebooks/8_stage3.ipynb
+
+$ torchrun --nproc_per_node 2 train.py --model '/kaggle/input/datasets/mythili24z341/final-model-v3/weights/base' --train /tmp/longest.jsonl --out /tmp/memory_test --lr 1e-4 --bs 1 --accum 16
+32 examples, 0 too long, 1220 tokens on average
+{'train_runtime': '28.64', 'train_samples_per_second': '1.117', 'train_steps_per_second': '0.035', 'train_loss': '0.1977', 'epoch': '1'}
+done in 1 min, loss 0.1977
+MEMORY TEST PASSED
+$ torchrun --nproc_per_node 2 train.py --model '/kaggle/input/datasets/mythili24z341/final-model-v3/weights/base' --train data/train_stage3.jsonl --out runs/stage3 --lr 1e-4 --bs 1 --accum 16
+26257 examples, 0 too long, 397 tokens on average
+  1%|          | 10/821 [01:40<2:23:30, 10.62s/it]{'loss': '0.419', 'grad_norm': '0.6934', 'learning_rate': '3.333e-05', 'epoch': '0.01219'}
+  2%|▏         | 20/821 [03:32<2:22:13, 10.65s/it]{'loss': '0.2387', 'grad_norm': '0.5498', 'learning_rate': '7.037e-05', 'epoch': '0.02438'}
+  4%|▎         | 30/821 [05:21<2:16:14, 10.33s/it]{'loss': '0.151', 'grad_norm': '0.2526', 'learning_rate': '0.0001', 'epoch': '0.03656'}
+  5%|▍         | 40/821 [07:08<2:22:07, 10.92s/it]{'loss': '0.09334', 'grad_norm': '0.2164', 'learning_rate': '9.994e-05', 'epoch': '0.04875'}
+  6%|▌         | 50/821 [09:01<2:26:08, 11.37s/it]{'loss': '0.06374', 'grad_norm': '0.2118', 'learning_rate': '9.981e-05', 'epoch': '0.06094'}
+  7%|▋         | 60/821 [10:52<2:14:09, 10.58s/it]{'loss': '0.04922', 'grad_norm': '0.176', 'learning_rate': '9.96e-05', 'epoch': '0.07313'}
+  9%|▊         | 70/821 [12:48<2:15:53, 10.86s/it]{'loss': '0.0473', 'grad_norm': '0.3073', 'learning_rate': '9.931e-05', 'epoch': '0.08531'}
+ 10%|▉         | 80/821 [14:41<2:16:30, 11.05s/it]{'loss': '0.04531', 'grad_norm': '0.1787', 'learning_rate': '9.895e-05', 'epoch': '0.0975'}
+ 11%|█         | 90/821 [16:33<2:14:55, 11.07s/it]{'loss': '0.04279', 'grad_norm': '0.1594', 'learning_rate': '9.85e-05', 'epoch': '0.1097'}
+ 12%|█▏        | 100/821 [18:27<2:12:17, 11.01s/it]{'loss': '0.03875', 'grad_norm': '0.1259', 'learning_rate': '9.798e-05', 'epoch': '0.1219'}
+ 13%|█▎        | 110/821 [20:19<2:17:32, 11.61s/it]{'loss': '0.04078', 'grad_norm': '0.1828', 'learning_rate': '9.739e-05', 'epoch': '0.1341'}
+ 15%|█▍        | 120/821 [22:08<2:08:42, 11.02s/it]{'loss': '0.03628', 'grad_norm': '0.1306', 'learning_rate': '9.672e-05', 'epoch': '0.1463'}
+ 16%|█▌        | 130/821 [23:54<2:08:25, 11.15s/it]{'loss': '0.02942', 'grad_norm': '0.1306', 'learning_rate': '9.598e-05', 'epoch': '0.1584'}
+ 17%|█▋        | 140/821 [25:38<1:56:07, 10.23s/it]{'loss': '0.02812', 'grad_norm': '0.1076', 'learning_rate': '9.517e-05', 'epoch': '0.1706'}
+ 18%|█▊        | 150/821 [27:27<1:58:42, 10.61s/it]{'loss': '0.03222', 'grad_norm': '0.1225', 'learning_rate': '9.429e-05', 'epoch': '0.1828'}
+ 19%|█▉        | 160/821 [29:11<1:58:35, 10.77s/it]{'loss': '0.03538', 'grad_norm': '0.1818', 'learning_rate': '9.333e-05', 'epoch': '0.195'}
+ 21%|██        | 170/821 [30:58<1:54:40, 10.57s/it]{'loss': '0.03364', 'grad_norm': '0.1212', 'learning_rate': '9.231e-05', 'epoch': '0.2072'}
+ 22%|██▏       | 180/821 [32:50<2:04:24, 11.65s/it]{'loss': '0.03105', 'grad_norm': '0.1155', 'learning_rate': '9.123e-05', 'epoch': '0.2194'}
+ 23%|██▎       | 190/821 [34:39<1:49:17, 10.39s/it]{'loss': '0.03414', 'grad_norm': '0.2426', 'learning_rate': '9.008e-05', 'epoch': '0.2316'}
+ 24%|██▍       | 200/821 [36:32<1:55:59, 11.21s/it]{'loss': '0.03595', 'grad_norm': '0.1188', 'learning_rate': '8.886e-05', 'epoch': '0.2438'}
+ 26%|██▌       | 210/821 [38:11<1:35:27,  9.37s/it]{'loss': '0.02999', 'grad_norm': '0.1324', 'learning_rate': '8.759e-05', 'epoch': '0.2559'}
+ 27%|██▋       | 220/821 [40:03<1:49:21, 10.92s/it]{'loss': '0.02914', 'grad_norm': '0.09241', 'learning_rate': '8.625e-05', 'epoch': '0.2681'}
+ 28%|██▊       | 230/821 [41:43<1:46:31, 10.81s/it]{'loss': '0.02507', 'grad_norm': '0.1585', 'learning_rate': '8.486e-05', 'epoch': '0.2803'}
+ 29%|██▉       | 240/821 [43:31<1:39:44, 10.30s/it]{'loss': '0.03668', 'grad_norm': '0.1556', 'learning_rate': '8.342e-05', 'epoch': '0.2925'}
+ 30%|███       | 250/821 [45:21<1:44:19, 10.96s/it]{'loss': '0.03334', 'grad_norm': '0.1178', 'learning_rate': '8.192e-05', 'epoch': '0.3047'}
+ 32%|███▏      | 260/821 [47:12<1:45:09, 11.25s/it]{'loss': '0.03508', 'grad_norm': '0.1186', 'learning_rate': '8.037e-05', 'epoch': '0.3169'}
+ 33%|███▎      | 270/821 [48:59<1:39:20, 10.82s/it]{'loss': '0.03488', 'grad_norm': '0.1316', 'learning_rate': '7.878e-05', 'epoch': '0.3291'}
+ 34%|███▍      | 280/821 [50:51<1:41:31, 11.26s/it]{'loss': '0.02675', 'grad_norm': '0.1268', 'learning_rate': '7.714e-05', 'epoch': '0.3413'}
+ 35%|███▌      | 290/821 [52:41<1:35:41, 10.81s/it]{'loss': '0.03841', 'grad_norm': '0.106', 'learning_rate': '7.546e-05', 'epoch': '0.3534'}
+ 37%|███▋      | 300/821 [54:33<1:37:36, 11.24s/it]{'loss': '0.03612', 'grad_norm': '0.1188', 'learning_rate': '7.373e-05', 'epoch': '0.3656'}
+ 38%|███▊      | 310/821 [56:18<1:28:46, 10.42s/it]{'loss': '0.027', 'grad_norm': '0.116', 'learning_rate': '7.197e-05', 'epoch': '0.3778'}
+ 39%|███▉      | 320/821 [58:05<1:29:35, 10.73s/it]{'loss': '0.0327', 'grad_norm': '0.106', 'learning_rate': '7.018e-05', 'epoch': '0.39'}
+ 40%|████      | 330/821 [59:58<1:31:21, 11.16s/it]{'loss': '0.02935', 'grad_norm': '0.09086', 'learning_rate': '6.835e-05', 'epoch': '0.4022'}
+ 41%|████▏     | 340/821 [1:01:46<1:27:36, 10.93s/it]{'loss': '0.03023', 'grad_norm': '0.1019', 'learning_rate': '6.65e-05', 'epoch': '0.4144'}
+ 43%|████▎     | 350/821 [1:03:40<1:26:20, 11.00s/it]{'loss': '0.04096', 'grad_norm': '0.09391', 'learning_rate': '6.462e-05', 'epoch': '0.4266'}
+ 44%|████▍     | 360/821 [1:05:27<1:24:48, 11.04s/it]{'loss': '0.03035', 'grad_norm': '0.1309', 'learning_rate': '6.272e-05', 'epoch': '0.4388'}
+ 45%|████▌     | 370/821 [1:07:24<1:30:47, 12.08s/it]{'loss': '0.03333', 'grad_norm': '0.1245', 'learning_rate': '6.08e-05', 'epoch': '0.4509'}
+ 46%|████▋     | 380/821 [1:09:19<1:27:52, 11.95s/it]{'loss': '0.03585', 'grad_norm': '0.08497', 'learning_rate': '5.886e-05', 'epoch': '0.4631'}
+ 48%|████▊     | 390/821 [1:11:16<1:25:39, 11.92s/it]{'loss': '0.03108', 'grad_norm': '0.08305', 'learning_rate': '5.69e-05', 'epoch': '0.4753'}
+ 49%|████▊     | 400/821 [1:13:03<1:14:03, 10.55s/it]{'loss': '0.03134', 'grad_norm': '0.07985', 'learning_rate': '5.494e-05', 'epoch': '0.4875'}
+ 50%|████▉     | 410/821 [1:14:56<1:18:56, 11.52s/it]{'loss': '0.03013', 'grad_norm': '0.1056', 'learning_rate': '5.297e-05', 'epoch': '0.4997'}
+ 51%|█████     | 420/821 [1:16:44<1:06:56, 10.02s/it]{'loss': '0.03535', 'grad_norm': '0.0952', 'learning_rate': '5.099e-05', 'epoch': '0.5119'}
+ 52%|█████▏    | 430/821 [1:18:37<1:15:09, 11.53s/it]{'loss': '0.03842', 'grad_norm': '0.1103', 'learning_rate': '4.901e-05', 'epoch': '0.5241'}
+ 54%|█████▎    | 440/821 [1:20:22<1:05:21, 10.29s/it]{'loss': '0.02659', 'grad_norm': '0.1228', 'learning_rate': '4.703e-05', 'epoch': '0.5363'}
+ 55%|█████▍    | 450/821 [1:22:12<1:05:03, 10.52s/it]{'loss': '0.03466', 'grad_norm': '0.07414', 'learning_rate': '4.506e-05', 'epoch': '0.5484'}
+ 56%|█████▌    | 460/821 [1:23:57<1:04:22, 10.70s/it]{'loss': '0.02706', 'grad_norm': '0.1034', 'learning_rate': '4.31e-05', 'epoch': '0.5606'}
+ 57%|█████▋    | 470/821 [1:25:50<1:11:51, 12.28s/it]{'loss': '0.03015', 'grad_norm': '0.07203', 'learning_rate': '4.114e-05', 'epoch': '0.5728'}
+ 58%|█████▊    | 480/821 [1:27:33<58:25, 10.28s/it]{'loss': '0.02621', 'grad_norm': '0.1241', 'learning_rate': '3.92e-05', 'epoch': '0.585'}
+ 60%|█████▉    | 490/821 [1:29:18<56:23, 10.22s/it]{'loss': '0.02922', 'grad_norm': '0.09631', 'learning_rate': '3.728e-05', 'epoch': '0.5972'}
+ 61%|██████    | 500/821 [1:31:01<55:24, 10.36s/it]{'loss': '0.03022', 'grad_norm': '0.1098', 'learning_rate': '3.538e-05', 'epoch': '0.6094'}
+ 62%|██████▏   | 510/821 [1:32:45<54:43, 10.56s/it]{'loss': '0.03609', 'grad_norm': '0.095', 'learning_rate': '3.35e-05', 'epoch': '0.6216'}
+ 63%|██████▎   | 520/821 [1:34:33<51:17, 10.23s/it]{'loss': '0.02639', 'grad_norm': '0.07705', 'learning_rate': '3.165e-05', 'epoch': '0.6338'}
+ 65%|██████▍   | 530/821 [1:36:29<55:38, 11.47s/it]{'loss': '0.03365', 'grad_norm': '0.08062', 'learning_rate': '2.982e-05', 'epoch': '0.6459'}
+ 66%|██████▌   | 540/821 [1:38:18<50:08, 10.71s/it]{'loss': '0.03717', 'grad_norm': '0.09539', 'learning_rate': '2.803e-05', 'epoch': '0.6581'}
+ 67%|██████▋   | 550/821 [1:40:11<51:01, 11.30s/it]{'loss': '0.03494', 'grad_norm': '0.1067', 'learning_rate': '2.627e-05', 'epoch': '0.6703'}
+ 68%|██████▊   | 560/821 [1:42:03<48:23, 11.13s/it]{'loss': '0.03965', 'grad_norm': '0.1025', 'learning_rate': '2.454e-05', 'epoch': '0.6825'}
+ 69%|██████▉   | 570/821 [1:44:01<49:21, 11.80s/it]{'loss': '0.03479', 'grad_norm': '0.08622', 'learning_rate': '2.286e-05', 'epoch': '0.6947'}
+ 71%|███████   | 580/821 [1:45:53<46:57, 11.69s/it]{'loss': '0.0293', 'grad_norm': '0.1203', 'learning_rate': '2.122e-05', 'epoch': '0.7069'}
+ 72%|███████▏  | 590/821 [1:47:38<42:19, 10.99s/it]{'loss': '0.02716', 'grad_norm': '0.08295', 'learning_rate': '1.963e-05', 'epoch': '0.7191'}
+ 73%|███████▎  | 600/821 [1:49:19<35:53,  9.75s/it]{'loss': '0.02721', 'grad_norm': '0.1399', 'learning_rate': '1.808e-05', 'epoch': '0.7313'}
+ 74%|███████▍  | 610/821 [1:51:12<37:18, 10.61s/it]{'loss': '0.03641', 'grad_norm': '0.07942', 'learning_rate': '1.658e-05', 'epoch': '0.7434'}
+ 76%|███████▌  | 620/821 [1:52:54<35:05, 10.48s/it]{'loss': '0.02809', 'grad_norm': '0.1142', 'learning_rate': '1.514e-05', 'epoch': '0.7556'}
+ 77%|███████▋  | 630/821 [1:54:48<34:23, 10.80s/it]{'loss': '0.03446', 'grad_norm': '0.07276', 'learning_rate': '1.375e-05', 'epoch': '0.7678'}
+ 78%|███████▊  | 640/821 [1:56:34<31:31, 10.45s/it]{'loss': '0.0348', 'grad_norm': '0.06809', 'learning_rate': '1.241e-05', 'epoch': '0.78'}
+ 79%|███████▉  | 650/821 [1:58:18<28:10,  9.88s/it]{'loss': '0.02184', 'grad_norm': '0.102', 'learning_rate': '1.114e-05', 'epoch': '0.7922'}
+ 80%|████████  | 660/821 [2:00:07<28:45, 10.72s/it]{'loss': '0.02988', 'grad_norm': '0.07492', 'learning_rate': '9.924e-06', 'epoch': '0.8044'}
+ 82%|████████▏ | 670/821 [2:02:00<27:56, 11.10s/it]{'loss': '0.02681', 'grad_norm': '0.1085', 'learning_rate': '8.773e-06', 'epoch': '0.8166'}
+ 83%|████████▎ | 680/821 [2:03:47<26:13, 11.16s/it]{'loss': '0.02792', 'grad_norm': '0.08861', 'learning_rate': '7.686e-06', 'epoch': '0.8288'}
+ 84%|████████▍ | 690/821 [2:05:36<24:05, 11.03s/it]{'loss': '0.02615', 'grad_norm': '0.06599', 'learning_rate': '6.666e-06', 'epoch': '0.841'}
+ 85%|████████▌ | 700/821 [2:07:20<21:51, 10.84s/it]{'loss': '0.02759', 'grad_norm': '0.06071', 'learning_rate': '5.713e-06', 'epoch': '0.8531'}
+ 86%|████████▋ | 710/821 [2:09:05<19:34, 10.58s/it]{'loss': '0.03215', 'grad_norm': '0.05929', 'learning_rate': '4.83e-06', 'epoch': '0.8653'}
+ 88%|████████▊ | 720/821 [2:10:46<16:58, 10.09s/it]{'loss': '0.03595', 'grad_norm': '0.1157', 'learning_rate': '4.017e-06', 'epoch': '0.8775'}
+ 89%|████████▉ | 730/821 [2:12:28<16:14, 10.71s/it]{'loss': '0.02647', 'grad_norm': '0.07885', 'learning_rate': '3.276e-06', 'epoch': '0.8897'}
+ 90%|█████████ | 740/821 [2:14:16<14:29, 10.74s/it]{'loss': '0.03234', 'grad_norm': '0.07436', 'learning_rate': '2.609e-06', 'epoch': '0.9019'}
+ 91%|█████████▏| 750/821 [2:16:05<12:49, 10.84s/it]{'loss': '0.02666', 'grad_norm': '0.06824', 'learning_rate': '2.015e-06', 'epoch': '0.9141'}
+ 93%|█████████▎| 760/821 [2:17:54<11:02, 10.87s/it]{'loss': '0.02939', 'grad_norm': '0.05809', 'learning_rate': '1.497e-06', 'epoch': '0.9263'}
+ 94%|█████████▍| 770/821 [2:19:41<09:18, 10.96s/it]{'loss': '0.03014', 'grad_norm': '0.1279', 'learning_rate': '1.055e-06', 'epoch': '0.9385'}
+ 95%|█████████▌| 780/821 [2:21:33<07:57, 11.65s/it]{'loss': '0.03551', 'grad_norm': '0.09872', 'learning_rate': '6.888e-07', 'epoch': '0.9506'}
+ 96%|█████████▌| 790/821 [2:23:15<05:37, 10.87s/it]{'loss': '0.02817', 'grad_norm': '0.06798', 'learning_rate': '4.002e-07', 'epoch': '0.9628'}
+ 97%|█████████▋| 800/821 [2:24:59<04:01, 11.52s/it]{'loss': '0.02463', 'grad_norm': '0.09183', 'learning_rate': '1.893e-07', 'epoch': '0.975'}
+ 99%|█████████▊| 810/821 [2:26:45<02:01, 11.01s/it]{'loss': '0.03174', 'grad_norm': '0.09195', 'learning_rate': '5.635e-08', 'epoch': '0.9872'}
+100%|█████████▉| 820/821 [2:28:38<00:11, 11.25s/it]{'loss': '0.03109', 'grad_norm': '0.1485', 'learning_rate': '1.566e-09', 'epoch': '0.9994'}
+{'train_runtime': '8926', 'train_samples_per_second': '2.941', 'train_steps_per_second': '0.092', 'train_loss': '0.04225', 'epoch': '1'}
+done in 149 min, loss 0.0423
+$ python merge.py --model '/kaggle/input/datasets/mythili24z341/final-model-v3/weights/base' --adapter runs/stage3/adapter --strength 1.0 --out /kaggle/working/weights --logs runs/stage3/logs
+ "strength": 1.0,
+ "n_params": 1720574976,
+ "final_weight_sha256": {
+  "base/model.safetensors": "91dedd6a2d14d48f5787fcc0481fd83cac4458210289657eb95ba98e54591c6f"
+TRAINING FINISHED
+
+$ CUDA_VISIBLE_DEVICES=0 /tmp/v/bin/python solve.py --input fresh/eval_inputs.jsonl --output-dir /kaggle/working/out --weights-dir /kaggle/working/weights --engine vllm
+round 0: 960 puzzles, 362s, 230 tokens per puzzle so far
+round 1: 960 puzzles, 408s, 459 tokens per puzzle so far
+round 2: 960 puzzles, 424s, 694 tokens per puzzle so far
+round 3: 321 puzzles, 218s, 799 tokens per puzzle so far
+round 4: 319 puzzles, 224s, 905 tokens per puzzle so far
+round 5: 247 puzzles, 169s, 986 tokens per puzzle so far
+round 6: 218 puzzles, 168s, 1062 tokens per puzzle so far
+round 7: 187 puzzles, 153s, 1130 tokens per puzzle so far
+round 8: 170 puzzles, 142s, 1193 tokens per puzzle so far
+round 9: 155 puzzles, 124s, 1247 tokens per puzzle so far
+round 10: 140 puzzles, 120s, 1296 tokens per puzzle so far
+round 11: 131 puzzles, 117s, 1345 tokens per puzzle so far
+960 puzzles, 1,720,574,976 parameters, 2686s, engine vllm
+$ python official_validator.py /kaggle/working/out/predictions.csv fresh/eval_inputs.jsonl /kaggle/working/out/generations.jsonl
+rows=960 expected=960 empty_answers=0
+generations: 960 puzzles logged, mean 1345.3 generated tokens/puzzle (tie-breaker)
+VALID
+$ python official_scorer.py /kaggle/working/out/predictions.csv fresh/eval.jsonl
+OBJECTIVE: 0.7666
+  seen: 0.8313
+  harder: 0.7917
+  unseen: 0.7042
+Compare with 0.7349 for the old model
+STAGE 3 FINISHED
