@@ -5,7 +5,7 @@ A fine-tuned Qwen3-1.7B (1.72B parameters, Apache 2.0) for logic and aptitude pu
 ## Idea
 Fine-tuning on the provided data alone lowers the score on new puzzle types (0.245 → 0.213 in the starter kit). We try to prevent this in six ways.
 
-1. **Breadth.** 41 new puzzle types besides the 8 provided families, plus harder versions of those 8.
+1. **Breadth.** 41 new puzzle types besides the 8 provided families, plus harder versions of those 8. Stage 3 adds 14 more types (letter work, binary and Roman numbers, switches and others).
 2. **Reasoning as a possibility table.** Puzzles about who is where come from one small engine. It writes down each deduction, and says so when it has to try an assumption. A puzzle is kept only if the table solves it completely, so its answer is unique.
 3. **Two voices.** Some solutions come from our generators, others from the base model itself (only those with the correct answer).
 4. **Strength dial.** We merge `base + s × change` and compare values of `s` on our local test set, which includes 8 puzzle types withheld from the training of notebooks 2 and 3.
@@ -74,10 +74,10 @@ Third step: 26,000 training puzzles, weekday and letter steps written out, up to
 \* Not a fair estimate for new puzzle types: this model was trained on other puzzles of these types. 'Seen' and 'harder' use puzzles that were never trained on.
 
 ## Submitted weights
-- Download: https://www.kaggle.com/datasets/gsv150806/final-model-v4 (version 1). Use its folder `weights/` as `--weights-dir`.
+- Download: https://www.kaggle.com/datasets/mythili24z341/novaminds-final-weights (version 1). Use its folder `weights/` as `--weights-dir`.
 - Parameters: 1,720,574,976 (one merged model, no adapter)
 - SHA-256 of `weights/base/model.safetensors`: `91dedd6a2d14d48f5787fcc0481fd83cac4458210289657eb95ba98e54591c6f`
-- Check: 960 puzzles on one Kaggle T4 in 45 minutes, up to 12 samples per puzzle at temperature 0.8, official validator: VALID. The stage 2 model needed the same time for these and solved 2,000 puzzles in 63 minutes; the 2,000-puzzle rehearsal was not repeated for stage 3.
+- Check: 960 puzzles on one Kaggle T4 in 45 minutes at temperature 0.6, up to 12 samples per puzzle; official validator: VALID at 0.6 and at 0.8. The stage 2 model needed the same time for these and solved 2,000 puzzles in 63 minutes; the 2,000-puzzle rehearsal was not repeated for stage 3.
 
 ## Setup
 1. On Kaggle, create a notebook with **GPU T4 x2** and Internet on.
@@ -124,12 +124,13 @@ Kaggle, GPU T4 x2. Stage 1 took 203 minutes (59,794 examples), stage 2 took 220 
 | `grow.py` | the larger training set and the new test set |
 | `polish.py`, `explain.py` | stage 2 data: solutions that skip no step |
 | `stage3_types.py`, `stage3_data.py` | stage 3 data: sums and dates written out in full, letter work, more types, and a new test set |
-| `audit/` | separate programs that check every training answer from the puzzle text |
+| `audit/` | separate programs that check every training answer from the puzzle text; `stage3_answers.py` does this for the stage 3 types |
 | `train.py`, `merge.py` | LoRA training, merge with strength |
 | `solve.py` | offline inference; `notebooks/7_final_check.ipynb` tests the stage 2 weights, the last cell of `notebooks/8_stage3.ipynb` the submitted ones (at temperature 0.6) |
 | `experiment.py`, `errors.py` | result table and error analysis |
 | `tests/` | independent checks of the puzzles and the pipeline |
-| `logs/` | log of the run that produced the submitted weights (stage 3) and of its final test; subfolders hold stages 1 and 2 |
+| `logs/` | stage 3, the run that produced the submitted weights: configuration, loss and learning rate, hardware and GPU hours, weight hash (rebuilt from the printed Kaggle log, which is included) and its final test at temperature 0.6; subfolders hold stages 1 and 2 |
+| `report.pdf` | technical report |
 | `fresh/` | the 960 test puzzles with answers |
 | `results/` | `official/` = answers and scores of the submitted model and setting (temperature 0.8); `temperature_0.6/` = the same weights at 0.6, with full generations; `temperature_check.txt` = the comparison; `comparison_stage3.txt` = stage 2 against stage 3 per type |
 | `results_notebook6/` | answers and error analysis with 5 votes: `fresh_new` = stage 1 + stage 2, `fresh_old` = stage 1 |

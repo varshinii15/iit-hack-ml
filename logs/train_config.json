@@ -1,0 +1,46 @@
+{
+ "note": "Rebuilt from logs/stage3_full_kaggle_log.txt (the printed output of the run) and from the settings in train.py. Not the file that train.py wrote.",
+ "base_model": "stage 2 model: Kaggle dataset mythili24z341/final-model-v3, weights/base, SHA-256 d72496dbeb91878bf9636b97f24c8175dbdfe3c8c98f21a78548dbcd4ebf0f00 (fine-tuned from Qwen/Qwen3-1.7B)",
+ "command": "torchrun --nproc_per_node 2 train.py --model '/kaggle/input/datasets/mythili24z341/final-model-v3/weights/base' --train data/train_stage3.jsonl --out runs/stage3 --lr 1e-4 --bs 1 --accum 16",
+ "args": {
+  "model": "/kaggle/input/datasets/mythili24z341/final-model-v3/weights/base",
+  "train": "data/train_stage3.jsonl",
+  "out": "runs/stage3",
+  "epochs": 1,
+  "lr": 0.0001,
+  "rank": 32,
+  "bs": 1,
+  "accum": 16,
+  "max_len": 1792,
+  "limit": 0,
+  "seed": 7
+ },
+ "lora": {
+  "r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.0,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ]
+ },
+ "trainer": {
+  "lr_scheduler_type": "cosine",
+  "warmup_steps": 27,
+  "fp16": true,
+  "gradient_checkpointing": true,
+  "optim": "adamw_torch_fused",
+  "weight_decay": 0.0
+ },
+ "data": {
+  "file": "train_stage3.jsonl",
+  "rows": 26257,
+  "new_rows_made": 16905,
+  "data_seed": 314159
+ }
+}
