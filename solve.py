@@ -196,7 +196,7 @@ def main():
     ap.add_argument("--output-dir", required=True)
     ap.add_argument("--weights-dir", required=True)
     ap.add_argument("--votes", type=int, default=12, help="most samples per puzzle; 1 = greedy only")
-    ap.add_argument("--temperature", type=float, default=0.6)
+    ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--budget-min", type=float, default=95, help="no new round starts if it would end after this")
     ap.add_argument("--engine", choices=["auto", "vllm", "hf"], default="auto")
     a = ap.parse_args()

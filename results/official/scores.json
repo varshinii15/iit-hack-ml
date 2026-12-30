@@ -1,26 +1,27 @@
 {
- "objective": 0.76657100866383,
+ "temperature": 0.8,
+ "objective": 0.7783570094941317,
  "splits": {
-  "seen": 0.83125,
-  "harder": 0.7916666666666666,
-  "unseen": 0.7041666666666666
+  "seen": 0.84375,
+  "harder": 0.7833333333333333,
+  "unseen": 0.7291666666666666
  },
  "families": {
   "seen": {
    "series": [
-    48,
+    50,
     60
    ],
    "blood": [
-    51,
+    52,
     60
    ],
    "scheduling": [
-    45,
+    49,
     60
    ],
    "calendar": [
-    51,
+    50,
     60
    ],
    "seating": [
@@ -46,7 +47,7 @@
     30
    ],
    "scheduling": [
-    14,
+    11,
     30
    ],
    "blood": [
@@ -66,7 +67,7 @@
     30
    ],
    "calendar": [
-    26,
+    27,
     30
    ],
    "arith": [
@@ -76,29 +77,31 @@
   },
   "unseen": {
    "height_order": [
-    34,
+    31,
     40
    ],
    "pour": [
-    34,
+    36,
     40
    ],
    "plate_stack": [
-    28,
+    26,
     40
    ],
    "grid_paths": [
-    33,
+    37,
     40
    ],
    "word_edit": [
-    2,
+    5,
     40
    ],
    "missing_digit": [
-    38,
+    40,
     40
    ]
   }
- }
+ },
+ "mean_generated_tokens_per_puzzle": 1375.2,
+ "validator": "VALID"
 }

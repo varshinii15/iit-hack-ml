@@ -1,0 +1,11 @@
+Submitted weights, up to 12 votes, sampling temperature 0.6 against 0.8 (from the Kaggle logs)
+
+960 puzzles (fresh/)     seen    harder  unseen  objective
+temperature 0.6          0.8313  0.7917  0.7042  0.7666
+temperature 0.8          0.8438  0.7833  0.7292  0.7784
+
+480 newer puzzles (test3/)   harder       unseen       total
+temperature 0.6              192 of 240   194 of 240   386 of 480
+temperature 0.8              193 of 240   201 of 240   394 of 480
+
+Also tried on the 960 puzzles: stage 3 merged at strength 0.7, temperature 0.6: objective 0.7452 (not used).

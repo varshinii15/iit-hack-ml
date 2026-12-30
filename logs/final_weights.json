@@ -1,8 +1,0 @@
-{
- "note": "Rebuilt from logs/stage3_full_kaggle_log.txt (the printed output of the run) and from the settings in train.py. Not the file that train.py wrote.",
- "strength": 1.0,
- "n_params": 1720574976,
- "final_weight_sha256": {
-  "base/model.safetensors": "91dedd6a2d14d48f5787fcc0481fd83cac4458210289657eb95ba98e54591c6f"
- }
-}
