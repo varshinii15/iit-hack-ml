@@ -1,4 +1,6 @@
-# Novaminds — Small Brain, Big Reasoning
+# Improving Logical Reasoning in a Small Language Model: Fine-Tuning Qwen3-1.7B on Diverse Puzzles
+
+**Team Novaminds** (Mythili D, Srivarshini G, Subhasree LK) | Innov-AI-thon: Small Brain, Big Reasoning
 
 A fine-tuned Qwen3-1.7B (1.72B parameters, Apache 2.0) for logic and aptitude puzzles.
 
